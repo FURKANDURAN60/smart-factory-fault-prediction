@@ -1,0 +1,15 @@
+# Sanal ortam ve önbellekler
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Ders raporları, şablonlar, sunumlar ve teslim arşivleri
+Teslim/
+*.pdf
+*.docx
+*.pptx
+~$*
+
+# Teslim kontrol ve ödev yönerge yardımcıları
+Proje Dosyaları/kontrol.py
+Proje Dosyaları/Readme.txt

@@ -1,0 +1,53 @@
+{
+  "grup_no": 0,
+  "uyeler": [
+    {"ad_soyad": "Ad Soyad", "ogrenci_no": "B000000000"},
+    {"ad_soyad": "Ad Soyad", "ogrenci_no": "B000000000"},
+    {"ad_soyad": "Ad Soyad", "ogrenci_no": "B000000000"}
+  ],
+
+  "veri_hazirlik": {
+    "cikarilan_sutunlar": [],
+    "cikarma_gerekcesi": "",
+    "eksik_deger_yontemi": "",
+    "aykiri_deger_yontemi": "",
+    "olcekleme": "",
+    "kategorik_kodlama": ""
+  },
+
+  "siniflandirma": {
+    "dogrulama_yontemi": "",
+    "dengesizlik_yontemi": "",
+    "denenen_modeller": [
+      {"model": "", "hiperparametreler": {}, "dogrulama_f1": 0.0}
+    ],
+    "secilen_model": "",
+    "en_onemli_3_ozellik": []
+  },
+
+  "kumeleme": {
+    "yontem": "",
+    "kume_sayisi": 0,
+    "k_secim_yontemi": "",
+    "kullanilan_sutunlar": [],
+    "olcekleme": ""
+  },
+
+  "pca": {
+    "bilesen_sayisi": 0,
+    "aciklanan_varyans_orani": 0.0,
+    "yorum": ""
+  },
+
+  "gerekceler": {
+    "secilen_model_neden": "",
+    "fark_edilen_veri_sorunlari": "",
+    "kumeleme_ve_siniflandirma_iliskisi": ""
+  },
+
+  "yapay_zeka_kullanimi": {
+    "kullanildi": false,
+    "araclar": [],
+    "ne_icin": ""
+  }
+}

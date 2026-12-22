@@ -1,0 +1,215 @@
+{
+  "grup_no": 31,
+  "uyeler": [
+    {
+      "ad_soyad": "Furkan Duran",
+      "ogrenci_no": "B210109048"
+    },
+    {
+      "ad_soyad": "Ahmet Dikilitaş",
+      "ogrenci_no": "22010903088"
+    },
+    {
+      "ad_soyad": "Ahmet Vatansever",
+      "ogrenci_no": "22010903049"
+    }
+  ],
+  "veri_hazirlik": {
+    "cikarilan_sutunlar": [
+      "id",
+      "seri_no",
+      "sicaklik_f",
+      "kalibrasyon_kodu",
+      "teknisyen_cagrildi"
+    ],
+    "cikarma_gerekcesi": "id eşleştirme, seri_no doğrulama grupları için ayrıldı. Fahrenheit aynı ölçümü yineliyor. Kalibrasyon kodunun sıralı bir fiziksel anlamı verilmemiş. Teknisyen çağrısı arıza sonrası gerçekleşebileceği için hedef sızıntısı riski taşıyor.",
+    "eksik_deger_yontemi": "Eksik Celsius aynı satırdaki Fahrenheit ile tamamlandı. K-Means merkezlerine uzaklıkta eksik sensörler atlandı. Altı sınıflandırıcıda da kalan boşluklar ilgili eğitim katındaki medyanla dolduruldu ve eksiklik göstergeleri eklendi.",
+    "aykiri_deger_yontemi": "-999 ve %0–100 dışı nem eksik sayıldı. Yüksek basınçlı grup korundu.",
+    "olcekleme": "Sıcaklık, titreşim ve akım eğitim katında makine profiline göre standartlaştırıldı. Lojistik regresyon, Perceptron, kNN, SVM ve yapay sinir ağı için ayrıca StandardScaler uygulandı.",
+    "kategorik_kodlama": "MLP dışındaki beş modelde Sabah referanslı Aksam ve Gece gösterge sütunları."
+  },
+  "siniflandirma": {
+    "dogrulama_yontemi": "Seri numarasına göre StratifiedGroupKFold. Beş dış katın birleşik tahminlerinde ariza=1 için F1, eşik seçiminde üç iç kat.",
+    "dengesizlik_yontemi": "Tabakalı grup bölmesi ve arıza F1’ine göre eşik seçimi. Perceptron için karar puanı aralığında 100 eşik, diğer modeller için 0,10–0,80 arasında 0,05 adımlı olasılık eşikleri. Son eşik tüm eğitim verisinde beş katla seçildi (0.45).",
+    "denenen_modeller": [
+      {
+        "model": "Lojistik regresyon",
+        "hiperparametreler": {
+          "C": 1.0,
+          "max_iter": 1000,
+          "penalty": "l2",
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "profil_donusumu": true,
+          "standart_olcekleme": true,
+          "esik_turu": "predict_proba",
+          "dis_kat_esikleri": [
+            0.35,
+            0.4,
+            0.3,
+            0.35,
+            0.4
+          ]
+        },
+        "dogrulama_f1": 0.731893
+      },
+      {
+        "model": "Karar ağacı",
+        "hiperparametreler": {
+          "max_depth": 6,
+          "min_samples_leaf": 12,
+          "random_state": 307,
+          "profil_donusumu": true,
+          "standart_olcekleme": false,
+          "esik_turu": "predict_proba",
+          "dis_kat_esikleri": [
+            0.4,
+            0.35,
+            0.3,
+            0.6,
+            0.55
+          ]
+        },
+        "dogrulama_f1": 0.804261
+      },
+      {
+        "model": "Perceptron",
+        "hiperparametreler": {
+          "max_iter": 1000,
+          "penalty": "l2",
+          "eta0": 0.1,
+          "alpha": 0.001,
+          "tol": 0.001,
+          "random_state": 307,
+          "profil_donusumu": true,
+          "standart_olcekleme": true,
+          "esik_turu": "decision_function",
+          "dis_kat_esikleri": [
+            -0.030547147194623037,
+            -0.0032298448902556842,
+            0.004509827396181443,
+            -0.05385143343227927,
+            -0.18997336616863425
+          ]
+        },
+        "dogrulama_f1": 0.58283
+      },
+      {
+        "model": "kNN",
+        "hiperparametreler": {
+          "n_neighbors": 15,
+          "weights": "distance",
+          "metric": "euclidean",
+          "profil_donusumu": true,
+          "standart_olcekleme": true,
+          "esik_turu": "predict_proba",
+          "dis_kat_esikleri": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.3
+          ]
+        },
+        "dogrulama_f1": 0.723192
+      },
+      {
+        "model": "SVM",
+        "hiperparametreler": {
+          "C": 5.0,
+          "max_iter": -1,
+          "kernel": "rbf",
+          "gamma": "scale",
+          "probability": true,
+          "tol": 0.001,
+          "random_state": 307,
+          "profil_donusumu": true,
+          "standart_olcekleme": true,
+          "esik_turu": "predict_proba",
+          "dis_kat_esikleri": [
+            0.3,
+            0.3,
+            0.4,
+            0.25,
+            0.25
+          ]
+        },
+        "dogrulama_f1": 0.778191
+      },
+      {
+        "model": "Yapay sinir ağı (MLP)",
+        "hiperparametreler": {
+          "max_iter": 1600,
+          "hidden_layer_sizes": [
+            12
+          ],
+          "activation": "tanh",
+          "solver": "lbfgs",
+          "alpha": 1.0,
+          "tol": 0.0001,
+          "random_state": 307,
+          "temel_girdiler": [
+            "sicaklik_c",
+            "titresim_mm_s",
+            "akim_a",
+            "son_bakim_gun"
+          ],
+          "noron_sayisina_gore_f1": {
+            "4": 0.815006,
+            "8": 0.815203,
+            "12": 0.823529
+          },
+          "profil_donusumu": true,
+          "standart_olcekleme": true,
+          "esik_turu": "predict_proba",
+          "dis_kat_esikleri": [
+            0.5,
+            0.45,
+            0.45,
+            0.45,
+            0.45
+          ],
+          "test_esigi": 0.45
+        },
+        "dogrulama_f1": 0.823529
+      }
+    ],
+    "secilen_model": "Yapay sinir ağı (MLP)",
+    "en_onemli_3_ozellik": [
+      "titresim_mm_s",
+      "sicaklik_c",
+      "son_bakim_gun"
+    ]
+  },
+  "kumeleme": {
+    "yontem": "K-Means (k-means++, 30 başlangıç, random_state=307)",
+    "kume_sayisi": 4,
+    "k_secim_yontemi": "2–8 aralığında Calinski–Harabasz skoru k=4 için en yüksek (2273.20). Silüet k=3 için en yüksek. Dört küme, düşük basınçlı iki farklı akım profilini ayırıyor. Küme içi kareler toplamındaki azalma dörtten sonra yavaşlıyor.",
+    "kullanilan_sutunlar": [
+      "sicaklik_c",
+      "titresim_mm_s",
+      "basinc_bar",
+      "akim_a",
+      "gurultu_db"
+    ],
+    "olcekleme": "Basıncın doğal logaritması alındı. Beş sensörde StandardScaler yalnız kumeleme.csv ile öğrenildi."
+  },
+  "pca": {
+    "bilesen_sayisi": 4,
+    "aciklanan_varyans_orani": 0.95165624,
+    "yorum": "PCA için yedi sensör özgün ölçümlerinden standartlaştırıldı. İlk 4 bileşenin açıkladığı toplam varyans %95.17. PC1 titreşim, akım ve gürültünün birlikte artışını temsil ediyor. PC2 ve PC3 ağırlıklı olarak devir ve nemi, PC4 ise sıcaklık ile basınç arasındaki farkı yansıtıyor."
+  },
+  "gerekceler": {
+    "secilen_model_neden": "Yapay sinir ağı (MLP), dış doğrulamada en yüksek arıza F1 skorunu verdi (0.8235). Kesinlik 0.8415, duyarlılık 0.8063. Arıza azınlıkta olduğu için iki ölçütü dengeleyen F1 kullanıldı.",
+    "fark_edilen_veri_sorunlari": "Eksik ölçümler, -999 kodları, %150 nem ve aynı sıcaklığın iki birimde kaydı var. Teknisyen çağrısı arızayı ele verebilir. Bazı seri numaraları tekrarlanıyor.",
+    "kumeleme_ve_siniflandirma_iliskisi": "Aynı titreşim farklı makine profillerinde farklı anlam taşıyor. En yakın K-Means merkeziyle profili bulup sıcaklık, titreşim ve akımı o profile göre standartlaştırdık. En düşük ve en yüksek ortalama basınca sahip profillerde titreşim ortalaması sırasıyla 2.04 ve 7.66 mm/s oldu."
+  },
+  "yapay_zeka_kullanimi": {
+    "kullanildi": true,
+    "araclar": [
+      "OpenAI Codex (GPT-6)",
+      "OpenAI ChatGPT Astra 6.3"
+    ],
+    "ne_icin": "Proje gereksinimlerini inceleme, veri analizi, özellik ve yöntem seçimi, notebook kodunu ve açıklamalarını oluşturma, model denemeleri, hata ayıklama, tahmin ve özet dosyalarını üretme ve doğrulama."
+  }
+}
